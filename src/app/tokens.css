@@ -119,8 +119,8 @@
   --eg-space-16: 4rem;
 
   --eg-radius-xs: 0.25rem;
-  --eg-radius-sm: 0.5rem; /* V4: 8px */
-  --eg-radius-md: 0.5625rem; /* V4: 9px */
+  --eg-radius-sm: 0.375rem;
+  --eg-radius-md: 0.5rem;
   --eg-radius-lg: 0.75rem;
   --eg-radius-xl: 1rem;
   --eg-radius-2xl: 1.5rem;
@@ -140,9 +140,9 @@
   --eg-gutter: clamp(16px, 4vw, 40px);
   --eg-section-y: clamp(56px, 9vw, 120px);
 
-  --eg-duration-fast: 120ms;
+  --eg-duration-fast: 150ms;
   --eg-duration-base: 200ms;
-  --eg-duration-slow: 360ms;
+  --eg-duration-slow: 300ms;
   --eg-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --eg-z-base: 0;
@@ -176,7 +176,19 @@
   --eg-qr-dark: #0e1430;
   --eg-qr-light: #ffffff;
 
+  /* Shared primitive shadows */
+  --eg-shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --eg-shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.1);
+  --eg-shadow-md: 0 8px 24px rgba(16, 24, 40, 0.1);
+  --eg-shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.14);
+  --eg-shadow-focus: 0 0 0 3px rgba(4, 120, 87, 0.22);
+
   /* Layer 2: semantic tokens - dark (default, no data-theme) */
+  /* Public site sizing and motion overrides */
+  --eg-radius-sm: 0.5rem; /* V4: 8px */
+  --eg-radius-md: 0.5625rem; /* V4: 9px */
+  --eg-duration-fast: 120ms;
+  --eg-duration-slow: 360ms;
   color-scheme: dark;
   --eg-bg-app: #0b1020;
   --eg-bg-surface: #121933;
