@@ -353,7 +353,7 @@
       "working_tree_matches_BASE": true
     },
     {
-      "path": "src/app/igrejas/[slug]/opengraph-image.tsx",
+      "path": "src/app/comunidades/[slug]/opengraph-image.tsx",
       "working_tree_sha256": "6cca989761c2fc722569503aa5409dd9dfc94153a4a61cf28f422ccc9287b611",
       "working_tree_mode": 436,
       "base_blob": "e405291dcabeeb9a4bf1e22be1de228706b86d3b",
@@ -366,7 +366,7 @@
       "working_tree_matches_BASE": true
     },
     {
-      "path": "src/app/igrejas/[slug]/page.tsx",
+      "path": "src/app/comunidades/[slug]/page.tsx",
       "working_tree_sha256": "b0b71b65f6307f332cc9aac35c08f5c2598938d41291d7e3ef144091b455620b",
       "working_tree_mode": 436,
       "base_blob": "6a9b66375bcbcebe2aadd527392be69b4e3d0471",
