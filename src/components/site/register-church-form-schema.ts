@@ -7,6 +7,7 @@ import {
   registerFeaturesSchema,
   registerScheduleSchema,
 } from "@/lib/church-register";
+import { hasMinimumAge, isValidBirthDate } from "@/lib/minimum-age";
 
 // As mensagens sao chaves relativas a `register` (`validation.*`), resolvidas
 // no render via `t(...)` no ponto de exibicao do erro (componentes de step).
@@ -15,6 +16,10 @@ export const registerChurchSchema = z.object({
   userEmail: z.string().email("validation.userEmail"),
   userPassword: z.string().min(8, "validation.userPasswordMin"),
   userPhone: z.string().optional(),
+  userBirthDate: z
+    .string()
+    .refine((value) => isValidBirthDate(value), { message: "validation.userBirthDate", abort: true })
+    .refine((value) => hasMinimumAge(value), "validation.userMinimumAge"),
   churchName: z.string().min(2, "validation.churchNameMin"),
   churchTradition: z.string().min(1, "validation.churchTraditionRequired"),
   churchLine: z.string().trim().max(CHURCH_LINE_MAX, "validation.churchLineMax").optional(),
@@ -32,6 +37,7 @@ export const registerChurchSchema = z.object({
   contactEmail: z.string().email("validation.contactEmail").optional().or(z.literal("")),
   contactPhone: z.string().optional(),
   acceptTerms: z.boolean().refine((value) => value === true, "validation.acceptTerms"),
+  religiousDataConsent: z.boolean().refine((value) => value === true, "validation.religiousDataConsent"),
 });
 
 export type FormValues = z.input<typeof registerChurchSchema>;
@@ -61,7 +67,7 @@ export const FORM_STEPS: RegistrationFormStep[] = [
     description: "steps.responsible.description",
     summary: "steps.responsible.summary",
     headline: "steps.responsible.headline",
-    fields: ["userName", "userEmail", "userPassword", "userPhone"],
+    fields: ["userName", "userEmail", "userPassword", "userPhone", "userBirthDate"],
   },
   {
     id: "community",

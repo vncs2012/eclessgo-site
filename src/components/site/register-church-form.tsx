@@ -102,6 +102,8 @@ export function RegisterChurchForm() {
         city: "Goiânia",
         churchTradition: "",
         acceptTerms: false,
+        religiousDataConsent: false,
+        userBirthDate: "",
     },
   });
 
@@ -263,6 +265,7 @@ export function RegisterChurchForm() {
       if (!response.ok) {
         if (response.status === 409 && result.code && LEGAL_VERSION_CONFLICT_CODES.has(result.code)) {
           setValue("acceptTerms", false, { shouldDirty: true, shouldValidate: true });
+          setValue("religiousDataConsent", false, { shouldDirty: true, shouldValidate: true });
           await loadLegalDocuments();
           setServerError(t("errors.legalUpdated"));
           return;
@@ -346,6 +349,22 @@ export function RegisterChurchForm() {
                 </label>
                 {errors.acceptTerms?.message ? (
                   <p className="mt-2 text-xs text-eg-danger-text">{t(errors.acceptTerms.message)}</p>
+                ) : null}
+                <label className="mt-3 flex items-start gap-3 text-sm leading-6 text-eg-text">
+                  <input
+                    type="checkbox"
+                    {...register("religiousDataConsent")}
+                    disabled={!legalReady || legalLoading}
+                    aria-describedby="religious-data-consent-note"
+                    className="mt-1 h-4 w-4 rounded border-eg-border-strong bg-eg-subtle accent-[var(--eg-action-primary)]"
+                  />
+                  <span>{t("legal.religiousData")}</span>
+                </label>
+                <p id="religious-data-consent-note" className="ml-7 text-xs leading-5 text-eg-muted">
+                  {t("legal.religiousDataNote")}
+                </p>
+                {errors.religiousDataConsent?.message ? (
+                  <p className="mt-2 text-xs text-eg-danger-text">{t(errors.religiousDataConsent.message)}</p>
                 ) : null}
                 <div className="mt-3 rounded-lg border border-eg-border bg-eg-surface px-3 py-2 text-xs leading-5 text-eg-muted" aria-live="polite">
                   {legalLoading ? <p>{t("status.loadingLegal")}</p> : null}

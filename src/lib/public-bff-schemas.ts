@@ -20,6 +20,8 @@ export const registerChurchPublicRequestSchema = z
         terms_version: z.string().trim().min(1).max(32),
         privacy_version: z.string().trim().min(1).max(32),
         purpose: z.literal("ACCOUNT_REGISTRATION").optional(),
+        religious_data_consent: z.literal(true),
+        birth_date: z.iso.date(),
       })
       .strict(),
     user: z

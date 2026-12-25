@@ -9,6 +9,7 @@ async function goToLastStep(page: Page) {
   await page.getByLabel("Nome do responsável", { exact: true }).fill("Responsável E2E");
   await page.getByLabel("E-mail do responsável", { exact: true }).fill("e2e@example.com");
   await page.getByLabel("Senha de acesso", { exact: true }).fill("Secret123!");
+  await page.getByLabel("Data de nascimento do responsável", { exact: true }).fill("1990-12-31");
   await page.getByRole("button", { name: "Continuar" }).click();
 
   await page.getByLabel("Nome da comunidade", { exact: true }).fill("Comunidade E2E");
@@ -61,10 +62,14 @@ test.describe("aceite legal no cadastro web", () => {
     await expect(page.getByRole("checkbox")).toHaveCount(0);
     await goToLastStep(page);
 
-    const checkbox = page.getByRole("checkbox");
-    await expect(checkbox).toBeVisible();
-    await expect(checkbox).toBeEnabled();
-    await expect(checkbox).not.toBeChecked();
+    // Dois pedidos separados: documentos e dados ligados à religião.
+    await expect(page.getByRole("checkbox")).toHaveCount(2);
+    // Chegar ao último passo não é enviar: nenhum erro aparece antes da hora.
+    await expect(page.getByText("Sem essa autorização não dá para criar a conta.")).toHaveCount(0);
+    for (const checkbox of await page.getByRole("checkbox").all()) {
+      await expect(checkbox).toBeEnabled();
+      await expect(checkbox).not.toBeChecked();
+    }
     const legalFieldset = page.locator("fieldset");
     await expect(legalFieldset.getByRole("link", { name: "Termos de Uso" })).toHaveAttribute("href", "/termos");
     await expect(legalFieldset.getByRole("link", { name: "Política de Privacidade" })).toHaveAttribute(
@@ -103,13 +108,20 @@ test.describe("aceite legal no cadastro web", () => {
     await page.goto("/cadastro-igreja");
     await goToLastStep(page);
 
-    await page.getByRole("checkbox").check();
+    await page.getByRole("checkbox", { name: /Li e aceito/ }).check();
+    await page.getByRole("button", { name: "Cadastrar minha comunidade" }).click();
+    await expect(page.getByText("Sem essa autorização não dá para criar a conta.")).toBeVisible();
+    expect(submittedPayload).toBeNull();
+
+    await page.getByRole("checkbox", { name: /dados ligados à minha religião/ }).check();
     await page.getByRole("button", { name: "Cadastrar minha comunidade" }).click();
 
     await expect.poll(() => submittedPayload).toMatchObject({
       legal_acceptance: {
         terms_version: "2026-08-23",
         privacy_version: "2026-08-24",
+        religious_data_consent: true,
+        birth_date: "1990-12-31",
       },
     });
     await expect(page).toHaveURL(/\/cadastro-comunidade\/sucesso/);
@@ -131,9 +143,25 @@ test.describe("aceite legal no cadastro web", () => {
 
     await page.goto("/cadastro-igreja");
     await goToLastStep(page);
-    await expect(page.getByRole("checkbox")).toBeDisabled();
+    for (const checkbox of await page.getByRole("checkbox").all()) await expect(checkbox).toBeDisabled();
     await expect(page.getByRole("button", { name: "Cadastrar minha comunidade" })).toBeDisabled();
     await expect(page.getByText(/O cadastro fica indisponível até que Termos e Privacidade estejam publicados/)).toBeVisible();
+  });
+
+  test("não deixa avançar quem tem menos de 18 anos", async ({ page }) => {
+    await page.goto("/cadastro-igreja");
+    await page.getByLabel("Nome do responsável", { exact: true }).fill("Responsável E2E");
+    await page.getByLabel("E-mail do responsável", { exact: true }).fill("e2e@example.com");
+    await page.getByLabel("Senha de acesso", { exact: true }).fill("Secret123!");
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await expect(page.getByText("Informe a data de nascimento.")).toBeVisible();
+
+    await page
+      .getByLabel("Data de nascimento do responsável", { exact: true })
+      .fill(`${new Date().getFullYear() - 17}-01-01`);
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await expect(page.getByText("Para criar uma conta, é preciso ter 18 anos ou mais.")).toBeVisible();
+    await expect(page.getByLabel("Nome da comunidade", { exact: true })).toHaveCount(0);
   });
 
   test("permite retry quando a consulta legal falha", async ({ page }) => {
@@ -159,7 +187,7 @@ test.describe("aceite legal no cadastro web", () => {
     await goToLastStep(page);
     await expect(page.getByText("Legal indisponível")).toBeVisible();
     await page.getByRole("button", { name: "Tentar novamente" }).click();
-    await expect(page.getByRole("checkbox")).toBeEnabled();
+    for (const checkbox of await page.getByRole("checkbox").all()) await expect(checkbox).toBeEnabled();
     expect(attempts).toBe(2);
   });
 
@@ -203,10 +231,12 @@ test.describe("aceite legal no cadastro web", () => {
 
     await page.goto("/cadastro-igreja");
     await goToLastStep(page);
-    await page.getByRole("checkbox").check();
+    await page.getByRole("checkbox", { name: /Li e aceito/ }).check();
+    await page.getByRole("checkbox", { name: /dados ligados à minha religião/ }).check();
     await page.getByRole("button", { name: "Cadastrar minha comunidade" }).click();
 
-    await expect(page.getByRole("checkbox")).not.toBeChecked();
+    await expect(page.getByRole("checkbox", { name: /Li e aceito/ })).not.toBeChecked();
+    await expect(page.getByRole("checkbox", { name: /dados ligados à minha religião/ })).not.toBeChecked();
     await expect(page.getByText(/Os documentos legais foram atualizados/)).toBeVisible();
     await expect(page.getByText(/Vigência confirmada\. Termos 2026-09-01/)).toBeVisible();
     expect(legalAttempts).toBe(2);

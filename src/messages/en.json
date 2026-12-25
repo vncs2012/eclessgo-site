@@ -37,7 +37,7 @@
       "nearHint": "up to 2 km",
       "drive": "Up to 15 minutes",
       "driveHint": "about 8 km by car",
-      "all": "Whole city",
+      "all": "Any distance",
       "tradition": "Tradition",
       "traditionCount": "{count, plural, one {# community} other {# communities}}",
       "liveGroup": "Broadcast",
@@ -286,7 +286,9 @@
       "prefix": "I have read and accept the",
       "terms": "Terms of Use",
       "connector": "and",
-      "privacy": "Privacy Policy"
+      "privacy": "Privacy Policy",
+      "religiousData": "I authorize the use of data linked to my religion.",
+      "religiousDataNote": "Managing a community may reveal your faith. We only use this data to run the service. You can withdraw the authorization at any time, in the app, under Você › Privacidade."
     },
     "stepper": {
       "stepOf": "Step {current} of {total}",
@@ -335,6 +337,8 @@
       "userEmail": "Responsible email",
       "userPassword": "Access password",
       "userPhone": "Responsible phone",
+      "userBirthDate": "Responsible person's date of birth",
+      "userBirthDateHint": "Only to check that you are 18 or older. We do not store the date.",
       "churchName": "Community name",
       "churchTradition": "Tradition",
       "churchTraditionPlaceholder": "Select the tradition",
@@ -383,6 +387,9 @@
       "longitudeInvalid": "Invalid longitude.",
       "contactEmail": "Invalid community email.",
       "acceptTerms": "Read and accept the Terms of Use and Privacy Policy.",
+      "religiousDataConsent": "An account cannot be created without this authorization.",
+      "userBirthDate": "Enter the date of birth.",
+      "userMinimumAge": "You must be 18 or older to create an account.",
       "scheduleDay": "Choose the day.",
       "scheduleTime": "Enter the time (hour and minute).",
       "scheduleTitleRequired": "Say what kind of meeting it is (e.g. Service).",
@@ -485,7 +492,7 @@
   },
   "consent": {
     "title": "Do you accept measurement cookies?",
-    "description": "We use anonymous signals (no personal identification) to understand how communities are found and to improve the product. You can change your mind later in the <link>privacy settings</link>.",
+    "description": "We count visits and searches, with no name and no link to an account, to understand how communities are found and to improve the product. You can change your mind later in the <link>privacy settings</link>.",
     "decline": "Decline",
     "accept": "Accept",
     "manage": "Privacy preferences",

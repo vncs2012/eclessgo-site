@@ -27,6 +27,7 @@ async function fillResponsible(page: Page) {
   await page.getByLabel("Nome do responsável", { exact: true }).fill("Responsável E2E");
   await page.getByLabel("E-mail do responsável", { exact: true }).fill("e2e@example.com");
   await page.getByLabel("Senha de acesso", { exact: true }).fill("Secret123!");
+  await page.getByLabel("Data de nascimento do responsável", { exact: true }).fill("1990-12-31");
   await page.getByRole("button", { name: "Continuar" }).click();
 }
 
@@ -44,7 +45,7 @@ async function finish(page: Page) {
   await page.getByLabel("Longitude", { exact: true }).fill("-49.2648");
   await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByRole("button", { name: "Continuar" }).click();
-  await page.getByRole("checkbox").check();
+  for (const checkbox of await page.getByRole("checkbox").all()) await checkbox.check();
   await page.getByRole("button", { name: "Cadastrar minha comunidade" }).click();
 }
 
@@ -198,7 +199,12 @@ test.describe("horários habituais e instalações no cadastro", () => {
 
   test("o BFF rejeita horário inválido antes de chamar a API", async ({ request }) => {
     const base = {
-      legal_acceptance: { terms_version: "1", privacy_version: "1" },
+      legal_acceptance: {
+        terms_version: "1",
+        privacy_version: "1",
+        religious_data_consent: true,
+        birth_date: "1990-12-31",
+      },
       user: { name: "Responsável", email: "e2e@example.com", password: "Secret123!" },
       church: {
         name: "Comunidade E2E",

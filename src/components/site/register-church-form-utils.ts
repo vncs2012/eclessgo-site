@@ -126,6 +126,8 @@ export function buildRegisterChurchPayload(
     legal_acceptance: {
       terms_version: legalDocuments.terms.version,
       privacy_version: legalDocuments.privacy.version,
+      religious_data_consent: values.religiousDataConsent,
+      birth_date: values.userBirthDate,
     },
   };
 }

@@ -66,6 +66,20 @@ export function ResponsibleStep({ register, errors }: BaseStepProps) {
         <Field label={t("fields.userPhone")} error={fieldError(errors.userPhone?.message)}>
           <input {...register("userPhone")} className={REGISTER_INPUT_CLASS} />
         </Field>
+        <Field
+          label={t("fields.userBirthDate")}
+          required
+          hint={t("fields.userBirthDateHint")}
+          error={fieldError(errors.userBirthDate?.message)}
+        >
+          <input
+            {...register("userBirthDate")}
+            type="date"
+            autoComplete="bday"
+            aria-required="true"
+            className={REGISTER_INPUT_CLASS}
+          />
+        </Field>
       </div>
     </section>
   );

@@ -37,7 +37,7 @@
       "nearHint": "até 2 km",
       "drive": "Até 15 minutos",
       "driveHint": "cerca de 8 km de carro",
-      "all": "Na cidade toda",
+      "all": "Qualquer distância",
       "tradition": "Tradição",
       "traditionCount": "{count, plural, one {# comunidade} other {# comunidades}}",
       "liveGroup": "Transmissão",
@@ -286,7 +286,9 @@
       "prefix": "Li e aceito os",
       "terms": "Termos de Uso",
       "connector": "e a",
-      "privacy": "Política de Privacidade"
+      "privacy": "Política de Privacidade",
+      "religiousData": "Autorizo o uso dos dados ligados à minha religião.",
+      "religiousDataNote": "Administrar uma comunidade pode revelar sua fé. Só usamos esses dados para o serviço funcionar. Você pode retirar a autorização quando quiser, no app, em Você › Privacidade."
     },
     "stepper": {
       "stepOf": "Etapa {current} de {total}",
@@ -335,6 +337,8 @@
       "userEmail": "E-mail do responsável",
       "userPassword": "Senha de acesso",
       "userPhone": "Telefone do responsável",
+      "userBirthDate": "Data de nascimento do responsável",
+      "userBirthDateHint": "Só para conferir se você tem 18 anos. Não guardamos a data.",
       "churchName": "Nome da comunidade",
       "churchTradition": "Tradição",
       "churchTraditionPlaceholder": "Selecione a tradição",
@@ -383,6 +387,9 @@
       "longitudeInvalid": "Longitude inválida.",
       "contactEmail": "E-mail da comunidade inválido.",
       "acceptTerms": "Leia e aceite os Termos de Uso e a Política de Privacidade.",
+      "religiousDataConsent": "Sem essa autorização não dá para criar a conta.",
+      "userBirthDate": "Informe a data de nascimento.",
+      "userMinimumAge": "Para criar uma conta, é preciso ter 18 anos ou mais.",
       "scheduleDay": "Escolha o dia.",
       "scheduleTime": "Informe o horário (hora e minuto).",
       "scheduleTitleRequired": "Diga que tipo de encontro é (ex.: Celebração).",
@@ -485,7 +492,7 @@
   },
   "consent": {
     "title": "Você aceita o uso de cookies de medição?",
-    "description": "Usamos sinais anônimos (sem identificação pessoal) para entender como as comunidades são encontradas e melhorar o produto. Você pode mudar de ideia depois nas <link>configurações de privacidade</link>.",
+    "description": "Contamos visitas e buscas, sem nome e sem ligação com uma conta, para entender como as comunidades são encontradas e melhorar o produto. Você pode mudar de ideia depois nas <link>configurações de privacidade</link>.",
     "decline": "Recusar",
     "accept": "Aceitar",
     "manage": "Preferências de privacidade",

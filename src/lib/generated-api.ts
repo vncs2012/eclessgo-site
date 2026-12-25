@@ -20,6 +20,11 @@ export interface ApiErrorResponse {
   details?: unknown;
 }
 
+export interface AcceptLegalDocumentsRequest {
+  terms_version: string;
+  privacy_version: string;
+}
+
 export interface AccountDeletionResponse {
   deleted: boolean;
   deleted_at: string;
@@ -487,6 +492,11 @@ export interface DataResponse_ExpenseResponse_ {
   message?: string | null;
 }
 
+export interface DataResponse_FinanceSeriesResponse_ {
+  data: FinanceSeriesResponse;
+  message?: string | null;
+}
+
 export interface DataResponse_FinanceSummaryResponse_ {
   data: FinanceSummaryResponse;
   message?: string | null;
@@ -509,6 +519,11 @@ export interface DataResponse_GroupDetailResponse_ {
 
 export interface DataResponse_GroupPersonParticipationResponse_ {
   data: GroupPersonParticipationResponse;
+  message?: string | null;
+}
+
+export interface DataResponse_LegalAcceptanceStatusResponse_ {
+  data: LegalAcceptanceStatusResponse;
   message?: string | null;
 }
 
@@ -629,6 +644,11 @@ export interface DataResponse_PushTokenResponse_ {
 
 export interface DataResponse_RegisterChurchMediaUploadResponse_ {
   data: RegisterChurchMediaUploadResponse;
+  message?: string | null;
+}
+
+export interface DataResponse_ReligiousConsentResponse_ {
+  data: ReligiousConsentResponse;
   message?: string | null;
 }
 
@@ -1041,6 +1061,57 @@ export interface ExpenseResponse {
   updated_at: string;
 }
 
+export interface FinanceDailyBucket {
+  total_confirmed_cents: number;
+  total_pending_cents: number;
+  total_cancelled_cents: number;
+  total_platform_fee_cents: number;
+  total_church_amount_cents: number;
+  total_expenses_cents: number;
+  net_balance_cents: number;
+  date: string;
+  cumulative_confirmed_cents: number;
+  cumulative_net_balance_cents: number;
+}
+
+export interface FinanceMonthlyBucket {
+  total_confirmed_cents: number;
+  total_pending_cents: number;
+  total_cancelled_cents: number;
+  total_platform_fee_cents: number;
+  total_church_amount_cents: number;
+  total_expenses_cents: number;
+  net_balance_cents: number;
+  month: string;
+}
+
+export interface FinanceSeriesAmounts {
+  total_confirmed_cents: number;
+  total_pending_cents: number;
+  total_cancelled_cents: number;
+  total_platform_fee_cents: number;
+  total_church_amount_cents: number;
+  total_expenses_cents: number;
+  net_balance_cents: number;
+}
+
+export interface FinanceSeriesResponse {
+  currency?: string;
+  unit?: string;
+  timezone?: string;
+  policy?: string;
+  reference_at: string;
+  month: string;
+  period_start: string;
+  period_end_exclusive: string;
+  monthly_period_start: string;
+  monthly_period_end_exclusive: string;
+  daily: FinanceDailyBucket[];
+  monthly: FinanceMonthlyBucket[];
+  by_type: FinanceTypeTotal[];
+  summary: FinanceSeriesAmounts;
+}
+
 export interface FinanceSummaryResponse {
   total_confirmed: number;
   total_pending: number;
@@ -1051,6 +1122,11 @@ export interface FinanceSummaryResponse {
   net_balance?: number;
   period_start?: string | null;
   period_end?: string | null;
+}
+
+export interface FinanceTypeTotal {
+  type: string;
+  total_confirmed_cents: number;
 }
 
 export interface FinancialMovementResponse {
@@ -1096,6 +1172,10 @@ export interface ForgotPasswordResponse {
 }
 
 export type GlobalRole = "USER" | "ADMIN" | "SUPER_ADMIN";
+
+export interface GrantReligiousConsentRequest {
+  birth_date?: string | null;
+}
 
 export interface GroupAdministrationAssigneeResponse {
   id: string;
@@ -1232,6 +1312,14 @@ export interface LegalAcceptanceRequest {
   terms_version: string;
   privacy_version: string;
   purpose?: string;
+  religious_data_consent: boolean;
+  birth_date: string;
+}
+
+export interface LegalAcceptanceStatusResponse {
+  pending: boolean;
+  terms_version: string;
+  privacy_version: string;
 }
 
 export interface LegalDocumentResponse {
@@ -1339,7 +1427,7 @@ export interface NotificationsReadAllResponse {
   updated: number;
 }
 
-export type OperationalAuditAction = "person.created" | "person.updated" | "person.journey.changed" | "person.task.created" | "person.task.completed" | "person.task.cancelled" | "group.person_participation.joined" | "group.person_participation.rejoined" | "group.person_participation.left" | "event.attendance.person.marked" | "event.attendance.person.restored" | "event.attendance.person.invalidated" | "group.administration.created" | "group.administration.updated" | "group.administration.closed" | "event.attendance.opened" | "event.attendance.closed";
+export type OperationalAuditAction = "person.created" | "person.updated" | "person.journey.changed" | "person.task.created" | "person.task.completed" | "person.task.cancelled" | "person.task.reopened" | "group.person_participation.joined" | "group.person_participation.rejoined" | "group.person_participation.left" | "event.attendance.person.marked" | "event.attendance.person.restored" | "event.attendance.person.invalidated" | "group.administration.created" | "group.administration.updated" | "group.administration.closed" | "event.attendance.opened" | "event.attendance.closed";
 
 export interface OperationalAuditEventResponse {
   id: string;
@@ -1761,7 +1849,7 @@ export interface PersonFollowUpAssigneesResponse {
   meta: PaginationMeta;
 }
 
-export type PersonFollowUpHistoryAction = "person.journey.changed" | "person.task.created" | "person.task.completed" | "person.task.cancelled";
+export type PersonFollowUpHistoryAction = "person.journey.changed" | "person.task.created" | "person.task.completed" | "person.task.cancelled" | "person.task.reopened";
 
 export interface PersonFollowUpHistoryEventResponse {
   id: string;
@@ -1789,6 +1877,10 @@ export interface PersonFollowUpTaskCreateRequest {
   assigned_to_user_id: string;
   due_at?: string | null;
   idempotency_key: string;
+}
+
+export interface PersonFollowUpTaskReopenRequest {
+  expected_version: number;
 }
 
 export interface PersonFollowUpTaskResponse {
@@ -1868,9 +1960,35 @@ export interface PersonJourneyResponse {
 
 export type PersonJourneyStage = "NOT_STARTED" | "FOLLOW_UP" | "CLOSED";
 
+export interface PersonJourneyStageCounts {
+  NOT_STARTED: number;
+  FOLLOW_UP: number;
+  CLOSED: number;
+  total: number;
+}
+
+export interface PersonJourneyStageCountsResponse {
+  data: PersonJourneyStageCounts;
+  message?: string | null;
+}
+
 export interface PersonJourneyUpdateRequest {
   stage: PersonJourneyStage;
   expected_version: number;
+}
+
+export interface PersonListItemResponse {
+  id: string;
+  church_id: string;
+  name: string;
+  classification: PersonClassification;
+  email: string | null;
+  phone: string | null;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
+  access: PersonAccessResponse | null;
+  stage: PersonJourneyStage;
 }
 
 export interface PersonListMeta {
@@ -1881,7 +1999,7 @@ export interface PersonListMeta {
 }
 
 export interface PersonListResponse {
-  data: PersonResponse[];
+  data: PersonListItemResponse[];
   meta: PersonListMeta;
 }
 
@@ -1944,7 +2062,7 @@ export interface PersonResponse {
 
 export interface PersonTimelineEntryResponse {
   id: string;
-  action: "person.created" | "person.updated" | "person.journey.changed" | "person.task.created" | "person.task.completed" | "person.task.cancelled" | "group.person_participation.joined" | "group.person_participation.rejoined" | "group.person_participation.left" | "event.attendance.person.marked" | "event.attendance.person.restored" | "event.attendance.person.invalidated";
+  action: "person.created" | "person.updated" | "person.journey.changed" | "person.task.created" | "person.task.completed" | "person.task.cancelled" | "person.task.reopened" | "group.person_participation.joined" | "group.person_participation.rejoined" | "group.person_participation.left" | "event.attendance.person.marked" | "event.attendance.person.restored" | "event.attendance.person.invalidated";
   family: "REGISTRATION" | "FOLLOW_UP" | "GROUP" | "ATTENDANCE";
   created_at: string;
   actor_user_id?: string | null;
@@ -2166,6 +2284,13 @@ export interface RegisterRequest {
   name: string;
   phone?: string | null;
   legal_acceptance: LegalAcceptanceRequest;
+}
+
+export interface ReligiousConsentResponse {
+  status: "GRANTED" | "WITHDRAWN" | "NOT_ASKED";
+  granted_at?: string | null;
+  withdrawn_at?: string | null;
+  minimum_age_confirmed: boolean;
 }
 
 export interface ReportResolveRequest {
@@ -2436,6 +2561,7 @@ export interface UpdatePreferencesRequest {
   notificationsByChurch?: Record<string, Record<string, boolean>> | null;
   language?: string | null;
   bibleVersion?: string | null;
+  showInRanking?: boolean | null;
 }
 
 export interface UserChurchResponse {

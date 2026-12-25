@@ -67,13 +67,14 @@ export function RegisterChurchFooter({
         <span aria-hidden="true" className="max-sm:hidden" />
       )}
       <p className="text-sm text-eg-muted max-sm:order-3 max-sm:text-center">{t("requiredNote")}</p>
+      {/* Chaves próprias: sem elas, o clique em Continuar também enviava o formulário. */}
       {isLastStep ? (
-        <button type="submit" disabled={isSubmitting || isSubmitDisabled} className={`${primary} max-sm:order-1`}>
+        <button key="submit" type="submit" disabled={isSubmitting || isSubmitDisabled} className={`${primary} max-sm:order-1`}>
           <span className="text-sm font-bold">{isSubmitting ? t("submitting") : t("submit")}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       ) : (
-        <button type="button" onClick={onNext} className={`${primary} max-sm:order-1`}>
+        <button key="next" type="button" onClick={onNext} className={`${primary} max-sm:order-1`}>
           <span className="text-sm font-bold">{t("continue")}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
