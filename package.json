@@ -29,10 +29,10 @@
     "clsx": "^2.1.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.7.0",
-    "next": "16.2.6",
+    "next": "16.5.3",
     "next-intl": "^4.12.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-hook-form": "^7.72.1",
     "react-leaflet": "^5.0.0",
     "tailwind-merge": "^3.5.0",
@@ -41,7 +41,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
-    "@lhci/cli": "^0.15.1",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "^1.54.2",
     "@tailwindcss/postcss": "^4",
     "@types/leaflet": "^1.9.21",
@@ -49,12 +49,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.6",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
-  },
-  "overrides": {
-    "tmp": "0.2.5",
-    "postcss": "8.5.14"
   }
 }
