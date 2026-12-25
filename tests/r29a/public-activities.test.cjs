@@ -174,6 +174,10 @@ test("R29A01/02 SSR ready PT/EN has UTC dates, exact link and escaped public tex
     const time = /<time\s+([a-zA-Z]+)="([^"]+)"/.exec(html);
     assert.equal(time?.[1].toLowerCase(), "datetime");
     assert.equal(time?.[2], "2050-01-01T12:00:00Z");
+    // Quem lê a página vê data por extenso no horário de Brasília, nunca o ISO cru.
+    const visible = /<time[^>]*>([^<]*)<\/time>/.exec(html)?.[1];
+    assert.match(visible, lang === "en" ? /January 1, 2050.*9:00\sAM/ : /1 de janeiro de 2050.*09:00/);
+    assert.ok(html.includes(messages.timeZone));
     assert.ok(html.includes("&lt;script&gt;unsafe&lt;/script&gt;"));
     assert.ok(!html.includes("<script>unsafe"));
     assert.ok(!html.includes("<form") && !html.includes("returnTo="));

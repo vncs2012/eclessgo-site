@@ -8,6 +8,14 @@ function messages(locale: string) {
   return locale === "en" ? en : pt;
 }
 
+function formatActivityDate(value: string, locale: string) {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "pt-BR", {
+    dateStyle: "full",
+    timeStyle: "short",
+    timeZone: "America/Sao_Paulo",
+  }).format(new Date(value));
+}
+
 // This wrapper obtains its own locale; the mixed profile needs only import + JSX.
 export async function ChurchPublicActivities({ churchId }: { churchId: string }) {
   const t = messages(await getLocale());
@@ -46,8 +54,9 @@ export function PublicActivityCatalogueView({ result, locale, panelOrigin }: {
                       <li key={activity.event_id} className="border border-eg-border bg-eg-surface shadow-[var(--eg-shadow-web)] rounded-3xl p-6">
                         <h2 className="text-xl font-semibold">{activity.title}</h2>
                         <p className="mt-2 text-eg-text">{activity.church_name}</p>
-                        <p className="mt-4">{t.starts}: <time dateTime={activity.start_at}>{activity.start_at}</time></p>
-                        {activity.end_at ? <p>{t.ends}: <time dateTime={activity.end_at}>{activity.end_at}</time></p> : null}
+                        <p className="mt-4">{t.starts}: <time dateTime={activity.start_at}>{formatActivityDate(activity.start_at, locale)}</time></p>
+                        {activity.end_at ? <p>{t.ends}: <time dateTime={activity.end_at}>{formatActivityDate(activity.end_at, locale)}</time></p> : null}
+                        <p className="mt-1 text-sm text-eg-muted">{t.timeZone}</p>
                         {href ? <a className="mt-5 inline-flex min-h-11 items-center rounded-full bg-eg-primary px-5 py-3 font-semibold text-eg-inverse hover:bg-eg-primary-hover"
                           href={href}>{t.signIn}</a> : <p className="mt-5" role="status">{t.panelUnavailable}</p>}
                       </li>
@@ -55,12 +64,12 @@ export function PublicActivityCatalogueView({ result, locale, panelOrigin }: {
                   })}
                 </ul>
               )}
-              <nav className="mt-8 flex items-center gap-5" aria-label={t.page}>
+              {result.query.page > 1 || result.page.meta.total_pages > 1 ? <nav className="mt-8 flex items-center gap-5" aria-label={t.page}>
                 {result.query.page > 1 ? <a href={activityCatalogueHref({ ...result.query, page: result.query.page - 1 })}>{t.previous}</a> : null}
                 <span>{t.page} {result.query.page}</span>
                 {result.query.page < Math.min(result.page.meta.total_pages, 1000) ?
                   <a href={activityCatalogueHref({ ...result.query, page: result.query.page + 1 })}>{t.next}</a> : null}
-              </nav>
+              </nav> : null}
             </>
           )}
       </div>

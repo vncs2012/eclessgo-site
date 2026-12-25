@@ -8,7 +8,7 @@ const messages: ActivityMessages = {
   error: "Activities could not be loaded. Please try again.",
   invalid: "The activity filters are invalid. Check the address.",
   retry: "Try again", previous: "Previous page", next: "Next page", page: "Page",
-  starts: "Starts (UTC)", ends: "Ends (UTC)", signIn: "Sign in to register interest",
+  starts: "Starts", ends: "Ends", timeZone: "Brasília time", signIn: "Sign in to register interest",
   panelUnavailable: "Access to register interest is unavailable.",
   profileLink: "View this community's public activities",
   profileUnavailable: "This community's activities are unavailable.",

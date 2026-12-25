@@ -66,7 +66,7 @@ export function LegalDocumentStatus({ documentKey }: LegalDocumentStatusProps) {
   if (document.status !== "PUBLISHED") {
     return (
       <p className="mt-4 text-xs text-eg-warning-text" role="status">
-        Status: {document.status}. A vigência deste documento ainda não foi confirmada.
+        Versão preliminar: este documento ainda está em aprovação e não entrou em vigor.
       </p>
     );
   }
